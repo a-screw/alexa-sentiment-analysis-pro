@@ -1,0 +1,6 @@
+{
+  "name": "Alexa Sentiment Analysis Pro",
+  "description": "An end-to-end NLP sentiment analysis platform that analyzes Amazon Alexa reviews, featuring real-time single and bulk CSV analysis, interactive metrics dashboards, and Plotly visualizations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
