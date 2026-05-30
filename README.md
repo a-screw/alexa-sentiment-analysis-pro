@@ -1,92 +1,214 @@
-# Alexa Sentiment Analysis Pro 🎙️
+# 🎙️ Alexa Review Sentiment Analyzer
 
-An end-to-end, production-grade NLP sentiment analysis platform that analyzes Amazon Alexa reviews, trains multiple model architectures (Decision Tree, Random Forest, XGBoost), and provides an elegant, interactive dashboard.
+An end-to-end NLP and Machine Learning application that analyzes Amazon Alexa customer reviews and predicts sentiment (Positive or Negative). The project includes a Flask API backend, an interactive Streamlit dashboard, analytics visualizations, and bulk CSV sentiment analysis capabilities.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## 🚀 Features
 
-- **Machine Learning**: Scikit-Learn, XGBoost, NLTK
-- **Data Engineering**: Pandas, NumPy
-- **Interactive Visuals**: Plotly
-- **Backend Service**: Flask API
-- **Frontend Dashboard**: Streamlit
-- **Deployment Platform**: Render
+* Single review sentiment prediction
+* Bulk CSV sentiment analysis
+* Interactive analytics dashboard
+* Real-time sentiment distribution visualizations
+* NLP preprocessing pipeline using NLTK
+* Machine learning model training and evaluation
+* REST API for prediction services
+* Render-ready deployment configuration
+
+---
+
+## 🛠️ Tech Stack
+
+### Machine Learning & NLP
+
+* Scikit-Learn
+* XGBoost
+* NLTK
+* Pandas
+* NumPy
+
+### Backend
+
+* Flask
+* REST API
+
+### Frontend & Visualization
+
+* Streamlit
+* Plotly
+
+### Deployment
+
+* Render
+* GitHub
 
 ---
 
 ## 📂 Project Structure
 
-```
-Alexa_Sentiment_Analysis_Pro/
+```text
+Alexa-Sentiment-Analysis-Pro/
 │
-├── app.py                # Streamlit Frontend UI Dashboard
-├── api.py                # Flask Backend API Gateway
-├── requirements.txt      # Python dependencies manifest
-├── render.yaml           # Deployment blueprint configuration
-├── README.md             # Project documentation & instructions
+├── app.py                 # Streamlit Dashboard
+├── api.py                 # Flask Backend API
+├── train_pipeline.py      # Model training pipeline
+├── requirements.txt
+├── render.yaml
 │
 ├── data/
-│   └── amazon_alexa.tsv  # Alexa reviews training dataset
+│   └── amazon_alexa.tsv
 │
 ├── models/
-│   ├── best_model.pkl    # Best serialized classifier model
-│   └── vectorizer.pkl    # Fits standard textual token count representations
+│   ├── best_model.pkl
+│   └── vectorizer.pkl
 │
 ├── notebooks/
-│   └── model_training.ipynb  # Comprehensive model validation metrics notebook
+│   └── model_training.ipynb
 │
 └── utils/
-    ├── preprocessing.py  # NLP clean, token stem, and filter workflows
-    └── helper.py         # Pipeline load/save IO logic
+    ├── preprocessing.py
+    └── helper.py
 ```
 
 ---
 
-## ⚡ Quickstart Guide
+## 🧠 Machine Learning Pipeline
 
-### 1. Prerequisite Installations
-Ensure you have Python 3.11+ installed. Clone or copy this directory root workspace, then run:
+1. Load Amazon Alexa review dataset
+2. Clean and preprocess text data
+3. Remove stopwords and apply stemming
+4. Convert text into numerical features
+5. Train and evaluate multiple classifiers:
+
+   * Decision Tree
+   * Random Forest
+   * XGBoost
+6. Select the best-performing model
+7. Serialize model artifacts for deployment
+
+---
+
+## ⚙️ Local Setup
+
+### Clone Repository
+
+```bash
+git clone https://github.com/a-screw/alexa-sentiment-analysis-pro.git
+cd alexa-sentiment-analysis-pro
+```
+
+### Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Activate Environment
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Local Model Preparation
-To train the classifiers or generate serialized model files from scratch, you can either trigger the local auto-loader mechanism inside the app or run the Jupyter notebook. To train automatically on startup:
+---
 
-Just run the Streamlit app or Flask API—if files are missing, the pipeline will fit, split, select, and store the best-performing estimator model (`best_model.pkl`) automatically inside the `models/` directory!
+## 🏋️ Train Model
 
-### 3. Run the Backend API
-Start your high-performance Flask microservice:
+Generate model artifacts:
+
+```bash
+python train_pipeline.py
+```
+
+This creates:
+
+```text
+models/best_model.pkl
+models/vectorizer.pkl
+```
+
+---
+
+## 🔌 Run Backend API
 
 ```bash
 python api.py
 ```
-The API starts on `http://localhost:5000` with the following active endpoints:
-- `GET /health` : High accuracy pipeline health metrics
-- `POST /predict` : Single review sentiment token inference
-- `POST /predict-bulk` : Multi-row reviews list validation
 
-### 4. Run the Streamlit Dashboard
-Launch the reactive Streamlit analytics UI:
+Available Endpoints:
+
+```text
+GET  /health
+POST /predict
+POST /predict-bulk
+```
+
+Default URL:
+
+```text
+http://localhost:5000
+```
+
+---
+
+## 📊 Run Streamlit Dashboard
 
 ```bash
 streamlit run app.py
 ```
-The interactive frontend launches on `http://localhost:8501`.
+
+Default URL:
+
+```text
+http://localhost:8501
+```
 
 ---
 
-## 🚀 Deployment Instructions for Render
+## 🚀 Deployment
 
-Deploying this multi-service workspace on Render is exceptionally straightforward:
+The project is configured for deployment on Render using the included `render.yaml` file.
 
-1. **Push your code to a GitHub Repository** (ensure `api.py`, `app.py`, `render.yaml`, `data/`, and `requirements.txt` are tracked).
-2. Go to your **Render Dashboard** (https://dashboard.render.com).
-3. Click **New** -> **Blueprint Route** (or Infrastructure YAML).
-4. Select your connected GitHub repository containing the files.
-5. Render will parse `/render.yaml` automatically, provisioning:
-   - **`alexa-sentiment-api`**: The backend Flask API.
-   - **`alexa-sentiment-ui`**: The Streamlit user-facing reporting dashboard.
-6. Once deployed, the Streamlit app will automatically interface with your live Flask API!
+Deployment consists of:
+
+* Flask API Service
+* Streamlit Dashboard Service
+
+After deployment, the frontend dashboard communicates with the hosted backend API automatically.
+
+---
+
+## 📸 Application Screenshots
+
+Add screenshots here:
+
+* Dashboard Overview
+* Single Review Prediction
+* Bulk CSV Analysis
+* Analytics Dashboard
+* Model Performance Page
+
+---
+
+## 🔮 Future Improvements
+
+* TF-IDF based feature engineering
+* Logistic Regression sentiment model
+* Transformer-based sentiment analysis (BERT)
+* Advanced confidence calibration
+* Real-time review monitoring
+
+---
+
+## 👨‍💻 Author
+
+Ashwani Kumar Jha
+
+Machine Learning • AI Applications • Full Stack Development
